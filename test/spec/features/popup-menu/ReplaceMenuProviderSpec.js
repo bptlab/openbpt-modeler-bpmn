@@ -1,3 +1,5 @@
+import { expect } from 'chai';
+import sinon from 'sinon';
 import { expectToBeAccessible } from '@bpmn-io/a11y';
 
 import {
@@ -46,6 +48,44 @@ describe('features/popup-menu - replace menu provider', function() {
     replaceMenuProviderModule,
     customRulesModule
   ];
+
+
+  describe('element descriptions', function() {
+
+    beforeEach(bootstrapModeler(diagramXMLReplace, { modules: testModules }));
+
+
+    it('should render a provided description', inject(function(elementRegistry, popupMenu) {
+
+      // given
+      var startEvent = elementRegistry.get('StartEvent_1');
+      popupMenu.registerProvider('bpmn-replace', {
+        getPopupMenuEntries() {
+          return function(entries) {
+            return {
+              ...entries,
+              'replace-with-message-start': {
+                ...entries['replace-with-message-start'],
+                description: 'foo'
+              }
+            };
+          };
+        }
+      });
+
+      // when
+      openPopup(startEvent);
+
+      // then
+      var description = domQuery(
+        '.djs-popup-entry-description',
+        queryEntry('replace-with-message-start')
+      );
+
+      expect(description).to.exist;
+      expect(description.textContent).to.eql('foo');
+    }));
+  });
 
 
   describe('data object - collection marker', function() {
@@ -1056,6 +1096,28 @@ describe('features/popup-menu - replace menu provider', function() {
       })
     );
 
+
+    it('should replace interrupting event <-> non-interrupting event',
+      inject(function(elementRegistry) {
+
+        // given
+        const event = elementRegistry.get('MessageStartEvent');
+
+        // when
+        openPopup(event);
+        const nonInterruptingEvent = triggerAction('replace-with-non-interrupting-message-start');
+
+        // then
+        expect(nonInterruptingEvent.businessObject.isInterrupting, 'isInterrupting').to.be.false;
+
+        // when
+        openPopup(nonInterruptingEvent);
+        const interruptingEvent = triggerAction('replace-with-message-start');
+
+        // then
+        expect(interruptingEvent.businessObject.isInterrupting, 'isInterrupting').to.be.true;
+      })
+    );
   });
 
 

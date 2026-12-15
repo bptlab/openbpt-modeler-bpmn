@@ -6,6 +6,274 @@ All notable changes to [bpmn-js](https://github.com/bpmn-io/bpmn-js) are documen
 
 ___Note:__ Yet to be released changes appear here._
 
+## 18.33.1
+
+* `FIX`: place referenced message label correctly on message flow ([#1986](https://github.com/bpmn-io/bpmn-js/issues/1986), [#2516](https://github.com/bpmn-io/bpmn-js/pull/2516))
+* `FIX`: preserve stroke color when dropping a shape on a flow ([#2515](https://github.com/bpmn-io/bpmn-js/pull/2515), [#1892](https://github.com/bpmn-io/bpmn-js/issues/1892))
+
+## 18.33.0
+
+* `FEAT`: add `MoveCanvas#toggle` API and `config.moveCanvas.enabled` option ([bpmn-io/diagram-js#1123](https://github.com/bpmn-io/diagram-js/pull/1123), [bpmn-io/diagram-js#760](https://github.com/bpmn-io/diagram-js/issues/760))
+* `FEAT`: preserve explicitly configured wheel navigation enablement across hover changes ([bpmn-io/diagram-js#1128](https://github.com/bpmn-io/diagram-js/pull/1128))
+* `FIX`: handle wheel events over overlays ([bpmn-io/diagram-js#1128](https://github.com/bpmn-io/diagram-js/pull/1128), [bpmn-io/diagram-js#1077](https://github.com/bpmn-io/diagram-js/issues/1077))
+* `DEPS`: update to `diagram-js@15.30.0`
+
+## 18.32.0
+
+* `FEAT`: support optional dependency injection via `?` annotations or default parameter values ([bpmn-io/diagram-js#1116](https://github.com/bpmn-io/diagram-js/pull/1116))
+* `FIX`: correct label double move on batch movement ([#1766](https://github.com/bpmn-io/bpmn-js/issues/1766), [#2517](https://github.com/bpmn-io/bpmn-js/pull/2517))
+* `FIX`: treat connection as enclosed only if both ends are ([bpmn-io/diagram-js#1129](https://github.com/bpmn-io/diagram-js/pull/1129))
+* `FIX`: avoid backtracking when measuring text ([bpmn-io/diagram-js#1127](https://github.com/bpmn-io/diagram-js/pull/1127), [`GHSA-h54p-wcrm-cv7w`](https://github.com/bpmn-io/diagram-js/security/advisories/GHSA-h54p-wcrm-cv7w))
+* `FIX`: correct `Diagram#get` to return `undefined` instead of `null` when a service is missing and strict lookup is disabled ([bpmn-io/diagram-js#1116](https://github.com/bpmn-io/diagram-js/pull/1116))
+* `FIX`: cancel active drag on listener error ([bpmn-io/diagram-js#961](https://github.com/bpmn-io/diagram-js/issues/961))
+* `DEPS`: update to `diagram-js@15.29.1`
+
+## 18.31.1
+
+* `FIX`: keep size of resized external labels on import ([#2503](https://github.com/bpmn-io/bpmn-js/pull/2503))
+* `FIX`: snap external labels to nested elements ([#2504](https://github.com/bpmn-io/bpmn-js/pull/2504))
+
+## 18.31.0
+
+* `FEAT`: support letter shortcuts on non-Latin keyboard layouts ([bpmn-io/diagram-js#1112](https://github.com/bpmn-io/diagram-js/pull/1112), [#1888](https://github.com/bpmn-io/bpmn-js/issues/1888), [#2108](https://github.com/bpmn-io/bpmn-js/issues/2108))
+* `FIX`: remove `BPMNLabel` with external label ([#2499](https://github.com/bpmn-io/bpmn-js/pull/2499), [#1893](https://github.com/bpmn-io/bpmn-js/issues/1893))
+* `FIX`: cancel canvas move on diagram destroy ([bpmn-io/diagrma-js#1110](https://github.com/bpmn-io/diagram-js/pull/1110), [#1109](https://github.com/bpmn-io/diagram-js/issues/1109))
+* `FIX`: display documentation link in the popup menu bottom when keyboard is used ([bpmn-io/diagram-js#1103](https://github.com/bpmn-io/diagram-js/issues/1103))
+* `DEPS`: update to `diagram-js@15.28.0`
+* `DEPS`: update to `diagram-js-direct-editing@3.6.0`
+
+## 18.30.1
+
+* `FIX`: prevent overflowing of text when layouting it ([bpmn-io/diagram-js#1106](https://github.com/bpmn-io/diagram-js/pull/1106), [#1105](https://github.com/bpmn-io/diagram-js/pull/1105))
+* `FIX`: prevent text layouting from looping in certain scenarios ([#1106](https://github.com/bpmn-io/diagram-js/pull/1106), [bpmn-io/diagram-js#1105](https://github.com/bpmn-io/diagram-js/pull/1105))
+* `DEPS`: update to `diagram-js@15.27.1`
+
+## 18.30.0
+
+* `FEAT`: source colors and corner radii from `@bpmn-io/theme` tokens ([#2497](https://github.com/bpmn-io/bpmn-js/pull/2497))
+* `DEPS`: update to `diagram-js@15.27.0`
+
+## 18.29.1
+
+* `DEPS`: update to `bpmn-moddle@10.3.1`
+
+## 18.29.0
+
+* `DEPS`: update to `bpmn-moddle@10.3.0`
+
+## 18.28.0
+
+* `FEAT`: keep selection visible on canvas resize ([bpmn-io/diagram-js#1038](https://github.com/bpmn-io/diagram-js/pull/1038), [#2435](https://github.com/bpmn-io/bpmn-js/pull/2435))
+
+## 18.27.1
+
+* `FIX`: do not move group label away from the group ([#2495](https://github.com/bpmn-io/bpmn-js/pull/2495))
+
+## 18.27.0
+
+* `FEAT`: add tooltip with title and shortcut on palette entries ([#2465](https://github.com/bpmn-io/bpmn-js/pull/2465))
+* `FIX`: point label link to the closest point of the connection ([#2493](https://github.com/bpmn-io/bpmn-js/pull/2493))
+* `DEPS`: update to `diagram-js@15.26.0`
+
+## 18.26.0
+
+* `FEAT`: give resize handle a border radius ([bpmn-io/diagram-js#1100](https://github.com/bpmn-io/diagram-js/pull/1100))
+* `FEAT`: give segment dragger a border radius ([bpmn-io/diagram-js#1100](https://github.com/bpmn-io/diagram-js/pull/1100))
+* `FEAT`: add `--accent-color` theming token ([#2492](https://github.com/bpmn-io/bpmn-js/pull/2492))
+* `FIX`: use WCAG AA compliant primary accent color ([#2492](https://github.com/bpmn-io/bpmn-js/pull/2492))
+* `DEPS`: update to `diagram-js@15.25.0`
+* `DEPS`: update to `bpmn-moddle@10.2.0`
+* `DEPS`: update to `bpmn-font@0.13.0`
+
+## 18.25.1
+
+* `FIX`: make breadcrumps keyboard accessible ([#2487](https://github.com/bpmn-io/bpmn-js/pull/2487))
+* `FIX`: give breadcrumps a background ([#2487](https://github.com/bpmn-io/bpmn-js/pull/2487), [#2482](https://github.com/bpmn-io/bpmn-js/issues/2482))
+
+## 18.25.0
+
+* `FEAT`: expose default element sizes via `lib/util/ElementSizeUtil` ([#2485](https://github.com/bpmn-io/bpmn-js/issues/2485))
+* `FIX`: do not throw when getting default size of participant without DI ([#2485](https://github.com/bpmn-io/bpmn-js/issues/2485))
+
+## 18.24.0
+
+* `FEAT`: support tabs in popup menu ([bpmn-io/diagram-js#1096](https://github.com/bpmn-io/diagram-js/pull/1096))
+* `FIX`: lay out docs link and drill-in chevron in popup menu as sibling actions ([bpmn-io/diagram-js#1088](https://github.com/bpmn-io/diagram-js/pull/1088))
+* `DEPS`: update to `diagram-js@15.24.0`
+
+## 18.23.0
+
+* `FEAT`: tag elements visually inside a group via `categoryValueRef` ([#2469](https://github.com/bpmn-io/bpmn-js/pull/2469))
+* `FEAT`: eagerly create category value when creating or updating a group ([#2469](https://github.com/bpmn-io/bpmn-js/pull/2469))
+* `FIX`: do not copy message flows without participants ([#1902](https://github.com/bpmn-io/bpmn-js/issues/1902), [#2475](https://github.com/bpmn-io/bpmn-js/pull/2475))
+* `FIX`: ignore labels in `laneRef` updates ([#2469](https://github.com/bpmn-io/bpmn-js/pull/2469))
+* `FIX`: do not copy message flows without participants ([#1902](https://github.com/bpmn-io/bpmn-js/issues/1902), [#2475](https://github.com/bpmn-io/bpmn-js/pull/2475))
+
+## 18.22.1
+
+* `FIX`: prevent clipped strokes in exported diagrams ([#2476](https://github.com/bpmn-io/bpmn-js/pull/2476))
+* `DEPS`: update to `diagram-js@15.23.2`
+
+## 18.22.0
+
+* `FEAT`: add shared popup entries list ([#2463](https://github.com/bpmn-io/bpmn-js/pull/2463))
+* `FEAT`: make replace menu width configurable via css variable ([#2463](https://github.com/bpmn-io/bpmn-js/pull/2463))
+* `FEAT`: complete direct editing on blur ([bpmn-io/diagram-js-direct-editing#74](https://github.com/bpmn-io/diagram-js-direct-editing/pull/74), [#2327](https://github.com/bpmn-io/bpmn-js/issues/2327), [#2464](https://github.com/bpmn-io/bpmn-js/pull/2464))
+* `FEAT`: restore canvas focus in next render cycle ([bpmn-io/diagram-js#1081](https://github.com/bpmn-io/diagram-js/pull/1081))
+* `FEAT`: use auto width with max value of 300px for popup menu ([bpmn-io/diagram-js#1078](https://github.com/bpmn-io/diagram-js/pull/1078))
+* `DEPS`: update to `min-dash@5.1.0`
+* `DEPS`: update to `diagram-js@15.23.0`
+* `DEPS`: update to `diagram-js-direct-editing@3.5.1`
+
+## 18.21.0
+
+* `FEAT`: improve aural interface / accessibility of popup menu ([bpmn-io/diagram-js#1059](https://github.com/bpmn-io/diagram-js/pull/1059), [bpmn-io/diagram-js#735](https://github.com/bpmn-io/diagram-js/issues/735))
+* `FEAT`: allow `Canvas#findRoot` to find shared root for multiple elements ([bpmn-io/diagram-js#1075](https://github.com/bpmn-io/diagram-js/pull/1075))
+* `FEAT`: support scrolling to multiple elements via `Canvas#scrollToElement` ([bpmn-io/diagram-js#1075](https://github.com/bpmn-io/diagram-js/pull/1075))
+* `FIX`: improve mouse/keyboard interaction in popup menu ([bpmn-io/diagram-js#1060](https://github.com/bpmn-io/diagram-js/pull/1060))
+* `DEPS`: update to `diagram-js@15.20.0`
+
+## 18.20.0
+
+* `FEAT`: various performance improvements in many parts of the code base
+* `FIX`: disallow `move` when dropped outside of canvas ([#2437](https://github.com/bpmn-io/bpmn-js/pull/2437), [#2210](https://github.com/bpmn-io/bpmn-js/issues/2210))
+* `CHORE`: derive label link offset from (circular) outline shape ([#2457](https://github.com/bpmn-io/bpmn-js/pull/2457))
+* `DEPS`: update to `diagram-js@15.19.0`
+
+## 18.19.0
+
+* `FEAT`: use parents' entries keywords for search in popup menu ([#1053](https://github.com/bpmn-io/diagram-js/pull/1053))
+* `DEPS`: update to `diagram-js@15.18.0`
+
+## 18.18.0
+
+* `FEAT`: ship type declaration maps ([#2442](https://github.com/bpmn-io/bpmn-js/pull/2442))
+* `FEAT`: allow blocking canvas interactions ([bpmn-io/diagram-js#1032](https://github.com/bpmn-io/diagram-js/pull/1032))
+* `DEPS`: update to `diagram-js@15.17.0`
+
+## 18.17.1
+
+* `FIX`: correct popup menu closing on inside clicks ([bpmn-io/diagram-js#1045](https://github.com/bpmn-io/diagram-js/pull/1045))
+* `DEPS`: update to `diagram-js@15.15.1`
+
+## 18.17.0
+
+* `FEAT`: introduce multi-step navigation to popup menu ([bpmn-io/diagram-js#1040](https://github.com/bpmn-io/diagram-js/pull/1040))
+* `FEAT`: show search result number in popup menu ([bpmn-io/diagram-js#1040](https://github.com/bpmn-io/diagram-js/pull/1040))
+* `FEAT`: improve popup menu styling ([bpmn-io/diagram-js#1041](https://github.com/bpmn-io/diagram-js/pull/1041))
+* `FEAT`: improve popup menu assistive text and labels ([bpmn-io/diagram-js#1041](https://github.com/bpmn-io/diagram-js/pull/1041))
+* `FEAT`: do not cut of popup menu label and description tests ([bpmn-io/diagram-js#1041](https://github.com/bpmn-io/diagram-js/pull/1041))
+* `CHORE`: remove `businessObject.di` compatibility error ([#2429](https://github.com/bpmn-io/bpmn-js/pull/2429))
+* `DEPS`: update to `diagram-js@15.15.0`
+* `DEPS`: update to `diagram-js-direct-editing@3.4.0`
+
+## 18.16.1
+
+* `FIX`: render data output with filled arrow ([#2425](https://github.com/bpmn-io/bpmn-js/pull/2425))
+
+## 18.16.0
+
+* `FEAT`: make external labels resizable ([#2414](https://github.com/bpmn-io/bpmn-js/pull/2414))
+
+## 18.15.0
+
+* `FEAT`: show outline around lasso-selected elements ([#173](https://github.com/bpmn-io/bpmn-js/issues/173), [bpmn-io/diagram-js#1021](https://github.com/bpmn-io/diagram-js/pull/1021))
+* `FEAT`: improve text rendering performance ([bpmn-io/diagram-js#1026](https://github.com/bpmn-io/diagram-js/issues/1026), [bpmn-io/diagram-js#1027](https://github.com/bpmn-io/diagram-js/pull/1027))
+* `FEAT`: improve diagram import performance ([bpmn-io/diagram-js#1026](https://github.com/bpmn-io/diagram-js/issues/1026), [bpmn-io/diagram-js#1027](https://github.com/bpmn-io/diagram-js/pull/1027))
+* `FEAT`: move enclosed artifacts with participants / sub-processes ([#1929](https://github.com/bpmn-io/bpmn-js/issues/1929), [#2419](https://github.com/bpmn-io/bpmn-js/issues/2419))
+* `FIX`: ignore broken `BPMNDI` when setting label colors ([#2418](https://github.com/bpmn-io/bpmn-js/pull/2418))
+* `DEPS`: update to `diagram-js@15.13.0`
+* `DEPS`: update to `min-dom@5.3.0`
+
+## 18.14.0
+
+* `FEAT`: prioritize full word matches in search ([bpmn-io/diagram-js#1017](https://github.com/bpmn-io/diagram-js/pull/1017))
+* `FEAT`: factor match density into search ([bpmn-io/diagram-js#1017](https://github.com/bpmn-io/diagram-js/pull/1017))
+* `CHORE`: prioritize later search matches slightly lower ([bpmn-io/diagram-js#1017](https://github.com/bpmn-io/diagram-js/pull/1017))
+* `DEPS`: update to `diagram-js@15.11.0`
+* `DEPS`: update to `ids@3.0.3`
+
+## 18.13.2
+
+* `FIX`: disable grouping in popup menu during search ([bpmn-io/diagram-js#1014](https://github.com/bpmn-io/diagram-js/pull/1014))
+* `FIX`: correct handling of annotations during sub-process collapse/expand, copy/paste, and remove actions ([#2388](https://github.com/bpmn-io/bpmn-js/pull/2388))
+* `FIX`: allow undo of pasted sub-process ([#2388](https://github.com/bpmn-io/bpmn-js/pull/2388), [#2269](https://github.com/bpmn-io/bpmn-js/issues/2269))
+* `DEPS`: update to `diagram-js@15.10.0`
+
+## 18.13.1
+
+* `FIX`: correct sequence flow layout for corner boundary events whose target is strictly axis-aligned ([#2270](https://github.com/bpmn-io/bpmn-js/issues/2270))
+
+## 18.13.0
+
+* `FEAT`: allow to create child elements from the context pad ([#2391](https://github.com/bpmn-io/bpmn-js/issues/2391))
+
+## 18.12.1
+
+* `FIX`: correctly replace non-interrupting event with an interrupting one ([#2313](https://github.com/bpmn-io/bpmn-js/issues/2313))
+
+## 18.12.0
+
+* `FEAT`: activate wheel zoom/scoll on `mouseover` ([#1008](https://github.com/bpmn-io/diagram-js/pull/1008))
+* `FEAT`: prevent keyboard movement for boundary events without host ([#2386](https://github.com/bpmn-io/bpmn-js/pull/2386))
+* `FIX`: prevent accidental creation of intermediate events during keyboard move ([#1803](https://github.com/bpmn-io/bpmn-js/issues/1803), [#1876](https://github.com/bpmn-io/bpmn-js/issues/1876))
+* `DEPS`: update to `diagram-js@15.9.0`
+
+## 18.11.0
+
+* `FEAT`: add `cut` action and keyboard shortcut ([bpmn-io/diagram-js#1006](https://github.com/bpmn-io/diagram-js/pull/1006))
+* `DEPS`: update to `diagram-js@15.7.0`
+* `DEPS`: update to `bpmn-moddle@10.0.0`
+* `DEPS`: update to `min-dash@5.0.0`
+* `DEPS`: update to `ids@3.0.0`
+* `DEPS`: update to `tiny-svg@4.1.4`
+* `DEPS`: update to `diagram-js-direct-editing@3.3.0`
+* `DEPS`: update to `min-dom@5.2.0`
+
+## 18.10.1
+
+* `DEPS`: update to `min-dash@4.2.3`
+* `DEPS`: update to `tiny-svg@3.1.3`
+
+## 18.10.0
+
+* `FEAT`: add ability to duplicate elements ([bpmn-io/diagram-js#998](https://github.com/bpmn-io/diagram-js/pull/998))
+* `DEPS`: update to `diagram-js@15.5.0`
+
+## 18.9.1
+
+* `FIX`: only draw links for currently selected elements ([#2365](https://github.com/bpmn-io/bpmn-js/pull/2365))
+
+## 18.9.0
+
+* `FEAT`: visually link external label with its target ([#2328](https://github.com/bpmn-io/bpmn-js/pull/2328))
+* `FEAT`: add support for labels to `OutlineProvider#getOutline`
+* `FIX`: ensure `BpmnRenderer#getShapePath` returns correct path for labels
+
+## 18.8.0
+
+* `FEAT`: allow copying data object references and `isCollection` property ([#2348](https://github.com/bpmn-io/bpmn-js/pull/2348))
+
+## 18.7.0
+
+* `FEAT`: support disabled entries in popup menu ([bpmn-io/diagram-js#987](https://github.com/bpmn-io/diagram-js/pull/987))
+* `DEPS`: update to `diagram-js@15.4.0`
+
+## 18.6.5
+
+* `FIX`: ensure popup menu keyboard navigation accounts for group order ([bpmn-io/diagram-js#989](https://github.com/bpmn-io/diagram-js/pull/989))
+* `DEPS`: update to `diagram-js@15.3.1`
+
+## 18.6.4
+
+* `FIX`: revert `AdHocSubProcess#cancelRemainingInstances` default value removal ([bpmn-io/bpmn-moddle#132](https://github.com/bpmn-io/bpmn-moddle/pull/132))
+* `DEPS`: update to `bpmn-moddle@9.0.4`
+
+## 18.6.3
+
+* `FIX`: remove `AdHocSubProcess#cancelRemainingInstances` default value ([bpmn-io/bpmn-moddle#131](https://github.com/bpmn-io/bpmn-moddle/issues/131))
+* `DEPS`: update to `bpmn-moddle@9.0.3`
+
 ## 18.6.2
 
 * `FIX`: center task markers ([#1995](https://github.com/bpmn-io/bpmn-js/issues/1995))
@@ -336,20 +604,20 @@ ___Note:__ Yet to be released changes appear here._
 
 ## 14.1.3
 
-* `CHORE`: correctly output tag in https://github.com/bpmn-io/bpmn-js/pull/1982
+* `CHORE`: correctly output tag in [#1982](https://github.com/bpmn-io/bpmn-js/pull/1982)
 
 ## 14.1.2
 
-* `CHORE`: fix POST_RELEASE job in https://github.com/bpmn-io/bpmn-js/pull/1980
+* `CHORE`: fix POST_RELEASE job in [#1980](https://github.com/bpmn-io/bpmn-js/pull/1980)
 
 ## 14.1.1
 
-* `FIX`: asset path by @nikku in https://github.com/bpmn-io/bpmn-js/pull/1977
+* `FIX`: asset path by [__@nikku__](https://github.com/nikku) in [#1977](https://github.com/bpmn-io/bpmn-js/pull/1977)
 
 ## 14.1.0
 
-* `FEAT`: ensure lanes aren't resized when using space tool in https://github.com/bpmn-io/bpmn-js/pull/1972
-* `DOCS`: update translations for v14.0.0 by @bpmn-io-bot in https://github.com/bpmn-io/bpmn-js/pull/1948
+* `FEAT`: ensure lanes aren't resized when using space tool in [#1972](https://github.com/bpmn-io/bpmn-js/pull/1972)
+* `DOCS`: update translations for v14.0.0 by [__@bpmn-io-bot__](https://github.com/bpmn-io-bot) in [#1948](https://github.com/bpmn-io/bpmn-js/pull/1948)
 
 ## 14.0.0
 

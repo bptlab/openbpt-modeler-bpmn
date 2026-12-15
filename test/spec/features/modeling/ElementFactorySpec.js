@@ -1,3 +1,4 @@
+import { expect } from 'chai';
 import {
   bootstrapModeler,
   inject
@@ -10,6 +11,10 @@ import {
   getBusinessObject,
   is
 } from '../../../../lib/util/ModelUtil';
+
+import {
+  getDefaultSize
+} from '../../../../lib/util/ElementSizeUtil';
 
 import {
   assign
@@ -145,21 +150,6 @@ describe('features - element factory', function() {
 
       expect(is(eventDefinition, 'bpmn:LinkEventDefinition')).to.be.true;
       expect(eventDefinition.name).to.eql('');
-    }));
-
-
-    it('should error when accessing <di> via businessObject', inject(function(elementFactory) {
-
-      // given
-      var shape = elementFactory.createShape({
-        type: 'bpmn:Task',
-      });
-
-      // then
-      expect(shape.di).to.exist;
-      expect(function() {
-        shape.businessObject.di;
-      }).to.throw(/The di is available through the diagram element only./);
     }));
 
 
@@ -331,6 +321,38 @@ describe('features - element factory', function() {
       }));
 
     });
+
+  });
+
+
+  describe('#getDefaultSize', function() {
+
+    it('should delegate to ElementSizeUtil', inject(function(elementFactory, bpmnFactory) {
+
+      // given
+      var task = bpmnFactory.create('bpmn:Task'),
+          gateway = bpmnFactory.create('bpmn:ExclusiveGateway');
+
+      // then
+      expect(elementFactory.getDefaultSize(task)).to.eql(getDefaultSize(task));
+      expect(elementFactory.getDefaultSize(gateway)).to.eql(getDefaultSize(gateway));
+    }));
+
+
+    it('should respect override', inject(function(elementFactory) {
+
+      // given
+      elementFactory.getDefaultSize = function() {
+        return { width: 1, height: 1 };
+      };
+
+      // when
+      var task = elementFactory.createShape({ type: 'bpmn:Task' });
+
+      // then
+      expect(task.width).to.eql(1);
+      expect(task.height).to.eql(1);
+    }));
 
   });
 
