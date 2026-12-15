@@ -1,6 +1,6 @@
 {
   "name": "@bptlab/openbpt-modeler-bpmn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A fork of the bpmn-js repository with extensions for the OpenBPT project.",
   "publishConfig": {
     "access": "public"
