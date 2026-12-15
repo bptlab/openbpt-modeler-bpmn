@@ -16,6 +16,7 @@ This repository is `@bptlab/openbpt-modeler-bpmn`, a fork of [bpmn-js](https://g
 - **Commits.** OpenBPT commits use [gitmoji](https://gitmoji.dev) prefixes, for example `✨ Enable data association labels` or `🐛 Add data association names to moddle`. Upstream commits that arrive through a sync keep their Conventional Commits messages.
 - **Pull requests and issues** go to `bptlab/openbpt-modeler-bpmn`, never to `bpmn-io/bpmn-js`. The `bpmn-io-create-pr`, `bpmn-io-create-issue` and `bpmn-io-housekeeping` skills do not apply here.
 - **Releases** are manual. Bump `version` in `package.json` (and the two matching entries in `package-lock.json`) at release time, then run `npm publish`. `prepublishOnly` generates the types. The fork has its own version line (1.x), independent of the bpmn-js version. There is no release-please workflow.
+- **CI** is a single job, `.github/workflows/CI.yml`: `npm run all` on Ubuntu with ChromeHeadless. It runs for pushes to `main` and for pull requests. Upstream's other automation was removed: Codecov, the extra browser and OS runs, CodeQL, the `develop` branch workflows, post-release updates of bpmn-io sites (`tasks/stages`), merge-me and Renovate. Don't re-add any of it during a sync.
 
 ### The OpenBPT delta
 
@@ -85,5 +86,7 @@ Expected conflicts and how to resolve them:
 - **`package.json`.** Take upstream's version, then restore the fork's `name`, `version`, `description`, `publishConfig`, `repository`, `author` and `contributors`.
 - **`package-lock.json`.** Take upstream's, then change only the two root `name` / `version` entries. Don't regenerate it with an older npm, which drops `libc` metadata that CI needs.
 - **`lib/BaseViewer.js`.** Keep the `OpenBPTModdle` import and its registration in `_createModdle`.
+- **`.github/workflows/CI.yml`.** Keep the fork's single-job version. Take over only useful action version bumps.
+- **Modify/delete conflicts on files the fork removed.** Upstream keeps editing them, often just to bump action versions. Delete them again with `git rm`. The files are `.github/workflows/{CODE_SCANNING,COMMENT_TARGETS_MAIN,MERGE_MAIN_TO_DEVELOP,POST_RELEASE,RELEASE}.yml`, `.github/merge-me.yml`, `.release-please-manifest.json`, `renovate.json` and `tasks/stages/*`.
 
-Then run `npm install` and `npm run all`. Also check `git diff ORIG_HEAD -- .github` for workflows upstream added or removed, because they apply to this fork too.
+Then run `npm install` and `npm run all`. Also check `git diff --cached ORIG_HEAD --name-status -- .github tasks renovate.json` for anything upstream *added*, such as new workflows. Remove it unless the fork needs it.
