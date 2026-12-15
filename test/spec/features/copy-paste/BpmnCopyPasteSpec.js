@@ -1,3 +1,5 @@
+import { expect } from 'chai';
+import sinon from 'sinon';
 import {
   bootstrapModeler,
   getBpmnJS,
@@ -50,9 +52,11 @@ describe('features/copy-paste', function() {
       complexXML = require('./complex.bpmn'),
       collaborationXML = require('./collaboration.bpmn'),
       collaborationMultipleXML = require('./collaboration-multiple.bpmn'),
+      collaborationMessageFlowXML = require('./collaboration-message-flow.bpmn'),
       collaborationAssociationsXML = require('./data-associations.bpmn'),
       eventBasedGatewayXML = require('./event-based-gateway.bpmn'),
-      collapsedSubprocessXML = require('./collapsed-subprocess.bpmn');
+      collapsedSubprocessXML = require('./collapsed-subprocess.bpmn'),
+      nestedSubprocessAnnotationsXML = require('./nested-subprocess-annotations.bpmn');
 
 
   describe('basic diagram', function() {
@@ -642,6 +646,98 @@ describe('features/copy-paste', function() {
   });
 
 
+  describe('collaboration (message flow)', function() {
+
+    beforeEach(bootstrapModeler(collaborationMessageFlowXML, { modules: testModules }));
+
+
+    describe('rules', function() {
+
+      it('should NOT copy message flow if participants were not copied', function() {
+
+        // when
+        var tree = copy([ 'Task_1', 'Task_2', 'MessageFlow_1' ]);
+
+        // then
+        var descriptors = getAllElementsInTree(tree);
+
+        var messageFlowDescriptor = find(descriptors, function(descriptor) {
+          return descriptor.id === 'MessageFlow_1';
+        });
+
+        expect(messageFlowDescriptor).not.to.exist;
+      });
+
+
+      it('should copy message flow if participants were copied', function() {
+
+        // when
+        var tree = copy([ 'Participant_1', 'Participant_2' ]);
+
+        // then
+        var descriptors = getAllElementsInTree(tree);
+
+        var messageFlowDescriptor = find(descriptors, function(descriptor) {
+          return descriptor.id === 'MessageFlow_1';
+        });
+
+        expect(messageFlowDescriptor).to.exist;
+      });
+
+    });
+
+
+    it('should paste without message flow into process', inject(
+      function(canvas, copyPaste, elementRegistry, modeling) {
+
+        // given
+        // copy elements without their participants
+        copyPaste.copy([
+          elementRegistry.get('Task_1'),
+          elementRegistry.get('Task_2'),
+          elementRegistry.get('MessageFlow_1')
+        ]);
+
+        // turn collaboration into process by removing the participants
+        modeling.removeElements([
+          elementRegistry.get('Participant_1'),
+          elementRegistry.get('Participant_2')
+        ]);
+
+        var rootElement = canvas.getRootElement();
+
+        // assume
+        expect(rootElement).to.be.exist;
+        expect(is(rootElement, 'bpmn:Process')).to.be.true;
+
+        // when
+        var elements = copyPaste.paste({
+          element: rootElement,
+          point: {
+            x: 400,
+            y: 400
+          }
+        });
+
+        // then
+        // tasks pasted, message flow silently dropped, no error thrown
+        var pastedMessageFlows = elements.filter(function(element) {
+          return is(element, 'bpmn:MessageFlow');
+        });
+
+        expect(pastedMessageFlows).to.be.empty;
+
+        var pastedTasks = elements.filter(function(element) {
+          return is(element, 'bpmn:Task');
+        });
+
+        expect(pastedTasks).to.have.length(2);
+      }
+    ));
+
+  });
+
+
   describe('collaboration (multiple)', function() {
 
     beforeEach(bootstrapModeler(collaborationMultipleXML, { modules: testModules }));
@@ -920,6 +1016,91 @@ describe('features/copy-paste', function() {
         });
 
         expect(escalations).to.have.length(1);
+      }
+    ));
+
+  });
+
+
+  describe('expanded sub-process', function() {
+
+    beforeEach(bootstrapModeler(nestedSubprocessAnnotationsXML, {
+      modules: testModules
+    }));
+
+
+    it('should paste with children', inject(
+      function(canvas, copyPaste, elementRegistry) {
+
+        // given
+        var subProcess = elementRegistry.get('SubProcess_1'),
+            nestedSubProcess = elementRegistry.get('SubProcess_2'),
+            rootElement = canvas.getRootElement();
+
+        // when
+        copyPaste.copy(subProcess);
+
+        var pastedElements = copyPaste.paste({
+          element: rootElement,
+          point: {
+            x: 800,
+            y: 200
+          }
+        });
+
+        // then
+        var pastedSubProcesses = pastedElements.filter(function(el) {
+          return is(el, 'bpmn:SubProcess');
+        });
+
+        var pastedParentSubProcess = pastedSubProcesses.find(function(el) {
+          return el.parent === rootElement;
+        });
+
+        var pastedNestedSubProcess = pastedSubProcesses.find(function(el) {
+          return el.parent === pastedParentSubProcess;
+        });
+
+        expect(pastedSubProcesses).to.have.length(2);
+        expect(pastedNestedSubProcess).to.exist;
+        expect(pastedNestedSubProcess.children).to.have.length(nestedSubProcess.children.length);
+      }
+    ));
+
+
+    it('should paste with annotations', inject(
+      function(canvas, copyPaste, elementRegistry) {
+
+        // given
+        var subProcess = elementRegistry.get('SubProcess_1'),
+            rootElement = canvas.getRootElement();
+
+        // when
+        copyPaste.copy(subProcess);
+
+        var pastedElements = copyPaste.paste({
+          element: rootElement,
+          point: {
+            x: 800,
+            y: 200
+          }
+        });
+
+        // then
+        var pastedAnnotation = find(pastedElements, function(element) {
+          return is(element, 'bpmn:TextAnnotation');
+        });
+
+        var pastedAssociation = find(pastedElements, function(element) {
+          return is(element, 'bpmn:Association');
+        });
+
+        expect(pastedAnnotation).to.exist;
+        expect(pastedAssociation).to.exist;
+        expect(pastedAssociation.source).to.equal(
+          find(pastedElements, function(el) { return is(el, 'bpmn:Task'); })
+        );
+        expect(pastedAssociation.target).to.equal(pastedAnnotation);
       }
     ));
 

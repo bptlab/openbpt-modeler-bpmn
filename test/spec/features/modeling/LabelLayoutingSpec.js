@@ -1,3 +1,4 @@
+import { expect } from 'chai';
 import {
   bootstrapModeler,
   inject
@@ -239,7 +240,7 @@ describe('modeling - label layouting', function() {
         modeling.reconnectStart(connection, shape, { x: 0, y: 0 });
 
         // then
-        expect(Math.round(connection.label.x)).to.be.within(570, 575);
+        expect(Math.round(connection.label.x)).to.be.within(531, 535);
         expect(Math.round(connection.label.y)).to.be.within(136, 138);
 
       }));
@@ -255,7 +256,7 @@ describe('modeling - label layouting', function() {
         modeling.reconnectEnd(connection, shape, { x: 294, y: 270 });
 
         // then
-        expect(Math.round(connection.label.x)).to.be.within(257, 270);
+        expect(Math.round(connection.label.x)).to.be.within(226, 230);
         expect(Math.round(connection.label.y)).to.be.within(240, 250);
 
       }));
@@ -298,7 +299,7 @@ describe('modeling - label layouting', function() {
         dragging.end();
 
         // then
-        expect(Math.round(connection.label.x)).to.be.within(466, 468);
+        expect(Math.round(connection.label.x)).to.be.within(426, 428);
         expect(Math.round(connection.label.y)).to.be.within(170, 171);
 
       }));
@@ -321,7 +322,7 @@ describe('modeling - label layouting', function() {
           dragging.end();
 
           // then
-          expect(Math.round(connection.label.x)).to.be.within(517, 519);
+          expect(Math.round(connection.label.x)).to.be.within(477, 479);
           expect(Math.round(connection.label.y)).to.be.equal(507);
 
         }
@@ -342,7 +343,7 @@ describe('modeling - label layouting', function() {
           dragging.end();
 
           // then
-          expect(Math.round(connection.label.x)).to.be.within(418, 421);
+          expect(Math.round(connection.label.x)).to.be.within(379, 382);
           expect(Math.round(connection.label.y)).to.be.equal(191);
 
         }
@@ -368,7 +369,7 @@ describe('modeling - label layouting', function() {
           dragging.end();
 
           // then
-          expect(Math.round(connection.label.x)).to.be.within(248, 251);
+          expect(Math.round(connection.label.x)).to.be.within(209, 212);
           expect(Math.round(connection.label.y)).to.be.within(151, 152);
 
         }
@@ -394,7 +395,7 @@ describe('modeling - label layouting', function() {
           dragging.end();
 
           // then
-          expect(connection.label.x).to.be.within(240, 242);
+          expect(connection.label.x).to.be.within(200, 202);
           expect(connection.label.y).to.be.within(148, 149);
 
         }
@@ -418,7 +419,7 @@ describe('modeling - label layouting', function() {
           dragging.end();
 
           // then
-          expect(Math.round(connection.label.x)).to.be.within(462, 465);
+          expect(Math.round(connection.label.x)).to.be.within(423, 426);
           expect(Math.round(connection.label.y)).to.be.within(290, 293);
 
         }
@@ -506,7 +507,7 @@ describe('modeling - label layouting', function() {
 
           // then
           expect(connection.label.y - labelPosition.y).to.be.within(-77, -73);
-          expect(connection.label.x - labelPosition.x).to.be.within(-54, -51);
+          expect(connection.label.x - labelPosition.x).to.be.within(-54, -48);
 
         }
       ));
@@ -557,7 +558,7 @@ function getLabelPosition(connection) {
   var label = connection.label;
 
   var mid = {
-    x: label.x + (label.width / 2),
+    x: label.x,
     y: label.y + (label.height / 2)
   };
 

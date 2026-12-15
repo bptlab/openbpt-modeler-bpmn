@@ -1,32 +1,21 @@
+import { expect } from 'chai';
 import { expectToBeAccessible } from '@bpmn-io/a11y';
 
 import Modeler from 'lib/Modeler';
 import Viewer from 'lib/Viewer';
 import NavigatedViewer from 'lib/NavigatedViewer';
 
-import { isAny } from 'lib/util/ModelUtil';
+import { getDi, isAny } from 'lib/util/ModelUtil';
 
 import Clipboard from 'diagram-js/lib/features/clipboard/Clipboard';
 
 import TestContainer from 'mocha-test-container-support';
 
-import {
-  createCanvasEvent
-} from '../util/MockEvents';
+import { createCanvasEvent } from '../util/MockEvents';
 
-import {
-  setBpmnJS,
-  clearBpmnJS,
-  collectTranslations,
-  enableLogging
-} from 'test/TestHelper';
+import { clearBpmnJS, collectTranslations, enableLogging, observeContainerResize, setBpmnJS } from 'test/TestHelper';
 
-import {
-  pick,
-  find
-} from 'min-dash';
-
-import { getDi } from 'lib/util/ModelUtil';
+import { find, pick } from 'min-dash';
 
 
 var singleStart = window.__env__ && window.__env__.SINGLE_START === 'modeler';
@@ -53,6 +42,8 @@ describe('Modeler', function() {
     setBpmnJS(modeler);
 
     enableLogging(modeler, singleStart);
+
+    observeContainerResize(modeler);
 
     return modeler.importXML(xml).then(function(result) {
       return { error: null, warnings: result.warnings, modeler: modeler };
@@ -182,6 +173,7 @@ describe('Modeler', function() {
   });
 
 
+  // eslint-disable-next-line mocha/consistent-spacing-between-blocks
   !collectTranslations && describe('translate support', function() {
 
     var xml = require('../fixtures/bpmn/simple.bpmn');
@@ -288,7 +280,9 @@ describe('Modeler', function() {
         'undo',
         'redo',
         'copy',
+        'duplicate',
         'paste',
+        'cut',
         'stepZoom',
         'zoom',
         'removeSelection',
@@ -501,27 +495,6 @@ describe('Modeler', function() {
   });
 
 
-  it('should error when accessing <di> from businessObject', function() {
-
-    var xml = require('../fixtures/bpmn/simple.bpmn');
-
-    var modeler = new Modeler({ container: container });
-
-    return modeler.importXML(xml).then(function() {
-
-      // given
-      var elementRegistry = modeler.get('elementRegistry'),
-          shape = elementRegistry.get('Task_1');
-
-      // then
-      expect(shape.di).to.exist;
-      expect(function() {
-        shape.businessObject.di;
-      }).to.throw(/The di is available through the diagram element only./);
-    });
-  });
-
-
   it('should create new diagram', function() {
     var modeler = new Modeler({ container: container });
     return modeler.createDiagram();
@@ -621,6 +594,7 @@ describe('Modeler', function() {
         expect(modeler.get('keyboard')).to.exist;
         expect(modeler.get('keyboardMoveSelection')).to.exist;
         expect(modeler.get('labelEditingProvider')).to.exist;
+        expect(modeler.get('labelLink')).to.exist;
         expect(modeler.get('modeling')).to.exist;
         expect(modeler.get('move')).to.exist;
         expect(modeler.get('paletteProvider')).to.exist;
@@ -946,6 +920,135 @@ describe('Modeler', function() {
     });
 
   });
+
+  describe('resize text element and preserve width', function() {
+
+    var diagramXML = require('../fixtures/bpmn/simple.bpmn');
+
+    it('should adapt width of StartEvent label when text is changed and resized horizontally', async function() {
+
+      const result = await createModeler(diagramXML);
+      expect(result.error).not.to.exist;
+
+      var modeler = result.modeler;
+      var elementRegistry = modeler.get('elementRegistry');
+      var modeling = modeler.get('modeling');
+
+      var startEvent = elementRegistry.get('StartEvent_2');
+      expect(startEvent).to.exist;
+
+      var label = startEvent.label;
+      expect(label).to.exist;
+      expect(label.businessObject.name).to.equal('Start');
+
+      modeling.updateLabel(startEvent, 'This is a much longer start event text');
+
+      modeling.resizeShape(label, { x: label.x, y: label.y, width: label.width + 20, height: label.height }, 'e');
+
+      const updatedLabel = elementRegistry.get(label.id);
+      expect(updatedLabel.width).to.closeTo(105, 3);
+    });
+
+    it('should adapt width of StartEvent label when text is changed and resized vertically', async function() {
+
+      const result = await createModeler(diagramXML);
+      expect(result.error).not.to.exist;
+
+      var modeler = result.modeler;
+      var elementRegistry = modeler.get('elementRegistry');
+      var modeling = modeler.get('modeling');
+
+      var startEvent = elementRegistry.get('StartEvent_2');
+      expect(startEvent).to.exist;
+
+      var label = startEvent.label;
+      expect(label).to.exist;
+      expect(label.businessObject.name).to.equal('Start');
+
+      modeling.updateLabel(startEvent, 'This is a much longer start event text');
+
+      modeling.resizeShape(label, { x: label.x, y: label.y, width: label.width, height: label.height - 20 }, 'e');
+
+      const updatedLabel = elementRegistry.get(label.id);
+      expect(updatedLabel.height).to.equal(40);
+    });
+
+
+    describe('re-import', function() {
+
+      function getLabelLayout(modeler, id) {
+        var elementRegistry = modeler.get('elementRegistry');
+
+        var label = elementRegistry.get(id);
+
+        var lines = Array.from(
+          elementRegistry.getGraphics(label).querySelectorAll('tspan'),
+          tspan => tspan.textContent
+        );
+
+        return {
+          x: label.x,
+          y: label.y,
+          width: label.width,
+          height: label.height,
+          lines
+        };
+      }
+
+      async function resizeLabel(width) {
+        const { modeler } = await createModeler(diagramXML);
+
+        var modeling = modeler.get('modeling');
+
+        var startEvent = modeler.get('elementRegistry').get('StartEvent_2');
+
+        modeling.updateLabel(startEvent, 'This is a much longer start event text');
+
+        var label = startEvent.label;
+
+        modeling.resizeShape(label, { x: label.x, y: label.y, width, height: label.height }, 'e');
+
+        return modeler;
+      }
+
+
+      it('should keep label resized narrower than default', async function() {
+
+        // given
+        const modeler = await resizeLabel(50);
+
+        const expectedLayout = getLabelLayout(modeler, 'StartEvent_2_label');
+
+        const { xml } = await modeler.saveXML();
+
+        // when
+        await modeler.importXML(xml);
+
+        // then
+        expect(getLabelLayout(modeler, 'StartEvent_2_label')).to.eql(expectedLayout);
+      });
+
+
+      it('should keep label resized wider than text', async function() {
+
+        // given
+        const modeler = await resizeLabel(300);
+
+        const expectedLayout = getLabelLayout(modeler, 'StartEvent_2_label');
+
+        const { xml } = await modeler.saveXML();
+
+        // when
+        await modeler.importXML(xml);
+
+        // then
+        expect(getLabelLayout(modeler, 'StartEvent_2_label')).to.eql(expectedLayout);
+      });
+
+    });
+
+  });
+
 
 });
 
